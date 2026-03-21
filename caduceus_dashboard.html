@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CADUCEUS - Clinical AI Deployment Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .header-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e3a8a;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .header-right {
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: right;
+        }
+
+        /* Main container */
+        .container {
+            display: flex;
+            height: calc(100vh - 80px);
+            gap: 0;
+            overflow: hidden;
+        }
+
+        /* Left panel */
+        .left-panel {
+            width: 320px;
+            background: white;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+            padding: 24px 20px;
+        }
+
+        .panel-header {
+            margin-bottom: 24px;
+        }
+
+        .panel-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .panel-description {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .info-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1.5px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #94a3b8;
+            cursor: help;
+            flex-shrink: 0;
+        }
+
+        .control-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #1e293b;
+            background: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .segmented-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            padding: 8px 12px;
+            border: 1px solid #1e3a8a;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            color: #1e3a8a;
+            flex: 1;
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .pill.active {
+            background: #1e3a8a;
+            color: white;
+            border-color: #1e3a8a;
+        }
+
+        .pill:hover:not(.active) {
+            background: #f0f4f8;
+        }
+
+        .slider-container {
+            margin-top: 8px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 5px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 10px 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #1e3a8a;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #1e3a8a;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+
+        .slider-value {
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        .run-button {
+            width: 100%;
+            padding: 12px 16px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            margin-top: 28px;
+        }
+
+        .run-button:hover {
+            background: #1e2d5f;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+        }
+
+        .run-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Center panel - Globe */
+        .center-panel {
+            flex: 1;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        #globe {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Right panel */
+        .right-panel {
+            width: 380px;
+            background: white;
+            overflow-y: auto;
+            padding: 24px 20px;
+            border-left: 1px solid #e2e8f0;
+            display: none;
+        }
+
+        .right-panel.active {
+            display: block;
+        }
+
+        .results-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3a8a;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 220px;
+            margin-bottom: 24px;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .profile-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .profile-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .profile-label {
+            color: #64748b;
+        }
+
+        .profile-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .profile-bar {
+            width: 60px;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .profile-fill {
+            height: 100%;
+            background: #3b82f6;
+            border-radius: 2px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="header-title">CADUCEUS</div>
+            <div class="header-subtitle">Clinical AI Deployment Simulator</div>
+        </div>
+        <div class="header-right">
+            Inspired by DAEDALUS Explore
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <div class="panel-title">Simulate a new scenario</div>
+                <div class="panel-description">Select parameters for your next scenario.</div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Country
+                    <div class="info-icon" title="Select the healthcare system to analyze">?</div>
+                </label>
+                <select id="country" class="control-input">
+                    <option value="">-- Select country --</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Clinical AI Domain
+                    <div class="info-icon" title="Choose the clinical application area">?</div>
+                </label>
+                <select id="domain" class="control-input">
+                    <option value="">-- Select domain --</option>
+                    <option value="ICU Mortality">ICU Mortality</option>
+                    <option value="Sepsis Detection">Sepsis Detection</option>
+                    <option value="Medication Safety">Medication Safety</option>
+                    <option value="Radiology Triage">Radiology Triage</option>
+                    <option value="Surgical Risk">Surgical Risk</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Deployment Strategy
+                    <div class="info-icon" title="How AI is rolled out across health system">?</div>
+                </label>
+                <select id="strategy" class="control-input">
+                    <option value="">-- Select strategy --</option>
+                    <option value="Optimal">Optimal</option>
+                    <option value="Equal Distribution">Equal Distribution</option>
+                    <option value="Priority Critical Care">Priority Critical Care</option>
+                    <option value="Equity-Focused">Equity-Focused</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Budget allocation
+                    <div class="info-icon" title="% of health budget for AI deployment">?</div>
+                </label>
+                <div class="segmented-pills">
+                    <button class="pill" data-budget="0.5">0.5%</button>
+                    <button class="pill active" data-budget="1">1%</button>
+                    <button class="pill" data-budget="2.5">2.5%</button>
+                    <button class="pill" data-budget="5">5%</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Implementation quality
+                    <div class="info-icon" title="Level of technical implementation">?</div>
+                </label>
+                <div class="segmented-pills">
+                    <button class="pill" data-quality="Low">Low</button>
+                    <button class="pill active" data-quality="Medium">Medium</button>
+                    <button class="pill" data-quality="High">High</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Health system capacity
+                    <div class="info-icon" title="Scale 1-100">?</div>
+                </label>
+                <input type="number" id="capacity" class="control-input" min="1" max="100" value="50">
+                <div class="slider-container">
+                    <input type="range" id="capacitySlider" class="slider" min="1" max="100" value="50">
+                    <div class="slider-value"><span id="capacityValue">50</span>/100</div>
+                </div>
+            </div>
+
+            <button class="run-button" id="runBtn">Run →</button>
+        </div>
+
+        <!-- Center Panel - Globe -->
+        <div class="center-panel">
+            <svg id="globe" width="600" height="600"></svg>
+        </div>
+
+        <!-- Right Panel - Results -->
+        <div class="right-panel" id="rightPanel">
+            <div class="results-title">Results</div>
+            
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-label">DALYs Averted</div>
+                    <div class="metric-value" id="metricDalys">—</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Cost per DALY</div>
+                    <div class="metric-value" id="metricCost">—</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">GDP Impact</div>
+                    <div class="metric-value" id="metricGdp">—</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">AI Readiness</div>
+                    <div class="metric-value" id="metricReadiness">—</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="dalysChart"></canvas>
+            </div>
+
+            <div class="profile-section">
+                <div class="profile-title">Health System Profile</div>
+                <div class="profile-item">
+                    <span class="profile-label">Digital Health Index</span>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <div class="profile-bar">
+                            <div class="profile-fill" id="profileDigHealth"></div>
+                        </div>
+                        <span class="profile-value" id="profileDigHealthVal">—</span>
+                    </div>
+                </div>
+                <div class="profile-item">
+                    <span class="profile-label">EHR Penetration</span>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <div class="profile-bar">
+                            <div class="profile-fill" id="profileEHR"></div>
+                        </div>
+                        <span class="profile-value" id="profileEHRVal">—</span>
+                    </div>
+                </div>
+                <div class="profile-item">
+                    <span class="profile-label">AI Readiness Score</span>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <div class="profile-bar">
+                            <div class="profile-fill" id="profileAI"></div>
+                        </div>
+                        <span class="profile-value" id="profileAIVal">—</span>
+                    </div>
+                </div>
+                <div class="profile-item">
+                    <span class="profile-label">Health Spend %GDP</span>
+                    <span class="profile-value" id="profileSpend">—</span>
+                </div>
+                <div class="profile-item">
+                    <span class="profile-label">Healthcare Workforce</span>
+                    <span class="profile-value" id="profileWorkforce">—</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const COUNTRIES = [
+            { name: 'United States', isoNum: '840', pop: 331e6, gdpPc: 63543, healthPct: 17.3, aiReady: 92, income: 'high', ehrPen: 88, digHealth: 92 },
+            { name: 'United Kingdom', isoNum: '826', pop: 67.2e6, gdpPc: 41145, healthPct: 11.3, aiReady: 88, income: 'high', ehrPen: 84, digHealth: 88 },
+            { name: 'Germany', isoNum: '276', pop: 83.4e6, gdpPc: 46445, healthPct: 12.8, aiReady: 86, income: 'high', ehrPen: 82, digHealth: 86 },
+            { name: 'France', isoNum: '250', pop: 68e6, gdpPc: 41630, healthPct: 11.6, aiReady: 84, income: 'high', ehrPen: 79, digHealth: 84 },
+            { name: 'Japan', isoNum: '392', pop: 125.1e6, gdpPc: 40246, healthPct: 11.2, aiReady: 90, income: 'high', ehrPen: 86, digHealth: 89 },
+            { name: 'Canada', isoNum: '124', pop: 38.7e6, gdpPc: 52052, healthPct: 11.9, aiReady: 87, income: 'high', ehrPen: 85, digHealth: 87 },
+            { name: 'Australia', isoNum: '036', pop: 25.7e6, gdpPc: 61938, healthPct: 10.6, aiReady: 91, income: 'high', ehrPen: 87, digHealth: 91 },
+            { name: 'China', isoNum: '156', pop: 1412e6, gdpPc: 12626, healthPct: 5.5, aiReady: 78, income: 'upper-middle', ehrPen: 62, digHealth: 74 },
+            { name: 'Brazil', isoNum: '076', pop: 217e6, gdpPc: 8917, healthPct: 9.3, aiReady: 62, income: 'upper-middle', ehrPen: 48, digHealth: 65 },
+            { name: 'Mexico', isoNum: '484', pop: 129.3e6, gdpPc: 9946, healthPct: 5.8, aiReady: 55, income: 'upper-middle', ehrPen: 42, digHealth: 58 },
+            { name: 'India', isoNum: '356', pop: 1417e6, gdpPc: 2389, healthPct: 3.1, aiReady: 42, income: 'lower-middle', ehrPen: 28, digHealth: 48 },
+            { name: 'Indonesia', isoNum: '360', pop: 276e6, gdpPc: 4788, healthPct: 3.5, aiReady: 48, income: 'lower-middle', ehrPen: 32, digHealth: 52 },
+            { name: 'Nigeria', isoNum: '566', pop: 223.8e6, gdpPc: 2139, healthPct: 3.8, aiReady: 35, income: 'lower-middle', ehrPen: 18, digHealth: 38 },
+            { name: 'Egypt', isoNum: '818', pop: 108.8e6, gdpPc: 3822, healthPct: 4.2, aiReady: 38, income: 'lower-middle', ehrPen: 24, digHealth: 42 },
+            { name: 'South Africa', isoNum: '710', pop: 60.4e6, gdpPc: 6994, healthPct: 8.1, aiReady: 52, income: 'upper-middle', ehrPen: 38, digHealth: 55 }
+        ];
+
+        const DOMAIN_WEIGHTS = {
+            'ICU Mortality': 1.2,
+            'Sepsis Detection': 1.0,
+            'Medication Safety': 0.85,
+            'Radiology Triage': 0.95,
+            'Surgical Risk': 0.9
+        };
+
+        const COST_PER_DALY = {
+            'high': 45,
+            'upper-middle': 28,
+            'lower-middle': 15
+        };
+
+        const ISO_COLORS = {
+            '840': '#3b82f6', '826': '#3b82f6', '276': '#3b82f6', '250': '#3b82f6', '392': '#3b82f6',
+            '124': '#3b82f6', '036': '#3b82f6', '156': '#3b82f6', '076': '#3b82f6', '484': '#3b82f6',
+            '356': '#3b82f6', '360': '#3b82f6', '566': '#3b82f6', '818': '#3b82f6', '710': '#3b82f6'
+        };
+
+        let selectedCountry = null;
+        let selectedBudget = '1';
+        let selectedQuality = 'Medium';
+        let globeData = null;
+        let chart = null;
+
+        // Populate country dropdown
+        const countrySelect = document.getElementById('country');
+        COUNTRIES.forEach(c => {
+            const option = document.createElement('option');
+            option.value = c.isoNum;
+            option.textContent = c.name;
+            countrySelect.appendChild(option);
+        });
+
+        countrySelect.addEventListener('change', (e) => {
+            selectedCountry = COUNTRIES.find(c => c.isoNum === e.target.value);
+            if (selectedCountry && globeData) updateGlobeSelection();
+        });
+
+        // Budget pills
+        document.querySelectorAll('.pill[data-budget]').forEach(pill => {
+            pill.addEventListener('click', (e) => {
+                document.querySelectorAll('.pill[data-budget]').forEach(p => p.classList.remove('active'));
+                e.target.classList.add('active');
+                selectedBudget = e.target.dataset.budget;
+            });
+        });
+
+        // Quality pills
+        document.querySelectorAll('.pill[data-quality]').forEach(pill => {
+            pill.addEventListener('click', (e) => {
+                document.querySelectorAll('.pill[data-quality]').forEach(p => p.classList.remove('active'));
+                e.target.classList.add('active');
+                selectedQuality = e.target.dataset.quality;
+            });
+        });
+
+        // Capacity slider
+        const capacityInput = document.getElementById('capacity');
+        const capacitySlider = document.getElementById('capacitySlider');
+        const capacityValue = document.getElementById('capacityValue');
+
+        capacityInput.addEventListener('change', () => {
+            capacitySlider.value = capacityInput.value;
+            capacityValue.textContent = capacityInput.value;
+        });
+
+        capacitySlider.addEventListener('input', () => {
+            capacityInput.value = capacitySlider.value;
+            capacityValue.textContent = capacitySlider.value;
+        });
+
+        // Load and render globe
+        async function loadGlobe() {
+            const world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
+            globeData = world;
+            renderGlobe();
+        }
+
+        function renderGlobe() {
+            const svg = d3.select('#globe');
+            const width = svg.node().clientWidth || 600;
+            const height = svg.node().clientHeight || 600;
+            const radius = Math.min(width, height) / 2 - 10;
+
+            svg.selectAll('*').remove();
+
+            const projection = d3.geoOrthographic().scale(radius).translate([width / 2, height / 2]);
+            const path = d3.geoPath(projection);
+
+            let currentRotation = [0, 0];
+            let autoRotate = true;
+
+            const countries = topojson.feature(globeData, globeData.objects.countries).features;
+
+            const g = svg.append('g');
+
+            // Ocean background
+            g.append('circle')
+                .attr('cx', width / 2)
+                .attr('cy', height / 2)
+                .attr('r', radius)
+                .style('fill', '#e8edf5');
+
+            // Draw countries
+            g.selectAll('.country').data(countries).enter()
+                .append('path')
+                .attr('class', 'country')
+                .attr('d', path)
+                .style('fill', d => {
+                    const iso = String(d.id).padStart(3, '0');
+                    if (iso === selectedCountry?.isoNum) return '#0ea5e9';
+                    if (ISO_COLORS[iso]) return '#3b82f6';
+                    return '#1a2744';
+                })
+                .style('stroke', '#334155')
+                .style('stroke-width', 0.5)
+                .style('cursor', 'pointer')
+                .on('click', (_, d) => {
+                    const iso = String(d.id).padStart(3, '0');
+                    const country = COUNTRIES.find(c => c.isoNum === iso);
+                    if (country) {
+                        selectedCountry = country;
+                        countrySelect.value = iso;
+                        updateGlobeSelection();
+                    }
+                });
+
+            // Drag to rotate
+            const drag = d3.drag().on('drag', (event) => {
+                autoRotate = false;
+                const dx = event.dx * 0.5;
+                const dy = event.dy * 0.5;
+                currentRotation[0] += dx;
+                currentRotation[1] -= dy;
+                projection.rotate(currentRotation);
+                g.selectAll('path').attr('d', path);
+            });
+
+            g.call(drag);
+
+            // Auto-rotate
+            function rotate() {
+                if (autoRotate) {
+                    currentRotation[0] += 0.1;
+                    projection.rotate(currentRotation);
+                    g.selectAll('path').attr('d', path);
+                }
+                requestAnimationFrame(rotate);
+            }
+            rotate();
+
+            function updateGlobeSelection() {
+                g.selectAll('.country').style('fill', d => {
+                    const iso = String(d.id).padStart(3, '0');
+                    if (iso === selectedCountry?.isoNum) return '#0ea5e9';
+                    if (ISO_COLORS[iso]) return '#3b82f6';
+                    return '#1a2744';
+                });
+            }
+        }
+
+        // Run simulation
+        document.getElementById('runBtn').addEventListener('click', () => {
+            if (!selectedCountry || !document.getElementById('domain').value || !document.getElementById('strategy').value) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            const budgetMult = { 0.5: 0.4, 1: 0.7, 2.5: 1.0, 5: 1.5 };
+            const qualityMult = { Low: 0.5, Medium: 0.8, High: 1.0 };
+            const costPerDaly = COST_PER_DALY[selectedCountry.income];
+            const capacity = parseInt(document.getElementById('capacity').value) / 100;
+
+            const baseDalys = (selectedCountry.pop / 1e6) * selectedCountry.healthPct * 
+                            (selectedCountry.aiReady / 85) * budgetMult[selectedBudget] * 
+                            qualityMult[selectedQuality] * capacity;
+
+            let domainResults = {};
+            let totalDalys = 0;
+            let totalCost = 0;
+
+            Object.entries(DOMAIN_WEIGHTS).forEach(([domain, weight]) => {
+                const dalys = baseDalys * weight;
+                const cost = dalys * costPerDaly;
+                domainResults[domain] = { dalys, cost };
+                totalDalys += dalys;
+                totalCost += cost;
+            });
+
+            const gdpImpact = (totalCost * 3.2) / (selectedCountry.pop * selectedCountry.gdpPc / 1e6);
+
+            // Update metrics
+            document.getElementById('metricDalys').textContent = Math.round(totalDalys).toLocaleString();
+            document.getElementById('metricCost').textContent = '$' + Math.round(costPerDaly);
+            document.getElementById('metricGdp').textContent = gdpImpact.toFixed(2) + '%';
+            document.getElementById('metricReadiness').textContent = selectedCountry.aiReady;
+
+            // Update profile
+            document.getElementById('profileDigHealth').style.width = selectedCountry.digHealth + '%';
+            document.getElementById('profileDigHealthVal').textContent = selectedCountry.digHealth;
+            document.getElementById('profileEHR').style.width = selectedCountry.ehrPen + '%';
+            document.getElementById('profileEHRVal').textContent = selectedCountry.ehrPen + '%';
+            document.getElementById('profileAI').style.width = selectedCountry.aiReady + '%';
+            document.getElementById('profileAIVal').textContent = selectedCountry.aiReady;
+            document.getElementById('profileSpend').textContent = selectedCountry.healthPct.toFixed(1) + '%';
+            document.getElementById('profileWorkforce').textContent = selectedCountry.income === 'high' ? 'Abundant' : 
+                                                                     selectedCountry.income === 'upper-middle' ? 'Moderate' : 'Limited';
+
+            // Update chart
+            const ctx = document.getElementById('dalysChart').getContext('2d');
+            if (chart) chart.destroy();
+            
+            chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(domainResults),
+                    datasets: [{
+                        label: 'DALYs Averted',
+                        data: Object.values(domainResults).map(d => Math.round(d.dalys)),
+                        backgroundColor: '#3b82f6',
+                        borderColor: '#1e3a8a',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { font: { size: 11 }, color: '#64748b' },
+                            grid: { color: '#e2e8f0', drawBorder: false }
+                        },
+                        y: {
+                            ticks: { font: { size: 11 }, color: '#64748b' },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('rightPanel').classList.add('active');
+        });
+
+        // Initialize
+        loadGlobe();
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.3, pytest-9.0.2, pluggy-1.6.0 -- /opt/homebrew/opt/python@3.14/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /Users/matheusrech/CADUCEUS
+plugins: shiny-1.5.1, anyio-4.12.0
+collecting ... collected 36 items
+
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestDataIntegrity::test_all_countries_loaded PASSED [  2%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestDataIntegrity::test_country_data_validity PASSED [  5%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestDataIntegrity::test_use_case_factors_complete PASSED [  8%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestDataIntegrity::test_cost_factors_complete PASSED [ 11%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestSingleCountrySimulation::test_usa_simulation PASSED [ 13%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestSingleCountrySimulation::test_india_simulation PASSED [ 16%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestSingleCountrySimulation::test_each_country_simulation PASSED [ 19%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestCrossCountryComparison::test_population_cost_correlation PASSED [ 22%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestCrossCountryComparison::test_income_level_impact PASSED [ 25%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestCrossCountryComparison::test_gdp_impact_comparison PASSED [ 27%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestBudgetSensitivity::test_budget_level_0_percent PASSED [ 30%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestBudgetSensitivity::test_budget_level_25_percent PASSED [ 33%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestBudgetSensitivity::test_budget_level_50_percent PASSED [ 36%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestBudgetSensitivity::test_budget_level_100_percent PASSED [ 38%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestBudgetSensitivity::test_budget_scaling PASSED [ 41%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestUseCaseTests::test_icu_mortality_use_case PASSED [ 44%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestUseCaseTests::test_sepsis_management_use_case PASSED [ 47%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestUseCaseTests::test_multiple_use_cases PASSED [ 50%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestScenarioTests::test_optimal_scenario PASSED [ 52%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestScenarioTests::test_priority_critical_care_scenario PASSED [ 55%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestScenarioTests::test_equity_focused_scenario PASSED [ 58%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestScenarioTests::test_balanced_scenario PASSED [ 61%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestEdgeCases::test_minimum_budget PASSED [ 63%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestEdgeCases::test_maximum_budget PASSED [ 66%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestEdgeCases::test_lowest_ai_readiness PASSED [ 69%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestEdgeCases::test_highest_ai_readiness PASSED [ 72%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestEdgeCases::test_single_use_case PASSED [ 75%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestJSONExport::test_export_results_creates_file PASSED [ 77%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestJSONExport::test_export_json_structure PASSED [ 80%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestMathematicalConsistency::test_cost_per_daly_calculation PASSED [ 83%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestMathematicalConsistency::test_gdp_impact_calculation PASSED [ 86%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestMathematicalConsistency::test_health_spend_impact_calculation PASSED [ 88%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestMathematicalConsistency::test_use_case_aggregation PASSED [ 91%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestIntegration::test_full_simulation_workflow PASSED [ 94%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestIntegration::test_multi_scenario_comparison PASSED [ 97%]
+Users/matheusrech/CADUCEUS/test_caduceus_e2e.py::TestIntegration::test_budget_scenario_matrix PASSED [100%]
+
+============================== 36 passed in 0.02s ==============================

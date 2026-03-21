@@ -1,0 +1,638 @@
+{
+  "timestamp": "2026-03-20T04:26:44.935419",
+  "model_version": "2.0-empirical",
+  "total_countries": 15,
+  "parameter_sources": {
+    "ai_performance": "Meta-analyses [1-7]",
+    "disease_burden": "GBD 2021 [10]",
+    "health_expenditure": "WHO GHED 2022 [8]",
+    "digital_health": "GDHM 2024 [11]",
+    "ehr_penetration": "OECD 2021 [12]",
+    "cost_effectiveness": "WHO-CHOICE [15]"
+  },
+  "results": [
+    {
+      "country_name": "USA",
+      "population": 340000000,
+      "gdp_usd_billions": 28060,
+      "health_spend_usd_millions": 4268700.0,
+      "income_level": "high",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 217384.89696,
+          "total_cost_usd": 131013529.69985282,
+          "cost_per_daly_usd": 602.6800000000001
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 81188.32392,
+          "total_cost_usd": 35756961.6208464,
+          "cost_per_daly_usd": 440.42
+        },
+        "radiology_triage": {
+          "dalys_averted": 119966.93280000001,
+          "total_cost_usd": 40322085.78340801,
+          "cost_per_daly_usd": 336.11000000000007
+        },
+        "medication_safety": {
+          "dalys_averted": 31779.017999999996,
+          "total_cost_usd": 6629738.73516,
+          "cost_per_daly_usd": 208.62
+        },
+        "surgical_risk": {
+          "dalys_averted": 51448.26960000001,
+          "total_cost_usd": 25043988.675888006,
+          "cost_per_daly_usd": 486.78000000000003
+        }
+      },
+      "total_dalys_averted": 501767.44128,
+      "total_cost_usd": 238766304.51515523,
+      "cost_per_daly_usd": 475.8505332790556,
+      "gdp_impact_percent": 0.0008509134159485218,
+      "health_spend_impact_percent": 0.00559341964802294,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "UK",
+      "population": 68500000,
+      "gdp_usd_billions": 3340,
+      "health_spend_usd_millions": 351953.0,
+      "income_level": "high",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 43306.767504,
+          "total_cost_usd": 26437915.425841928,
+          "cost_per_daly_usd": 610.4800000000001
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 16174.094507999996,
+          "total_cost_usd": 7215587.04190896,
+          "cost_per_daly_usd": 446.12000000000006
+        },
+        "radiology_triage": {
+          "dalys_averted": 23899.452719999997,
+          "total_cost_usd": 8136807.6730512,
+          "cost_per_daly_usd": 340.46000000000004
+        },
+        "medication_safety": {
+          "dalys_averted": 6330.920699999999,
+          "total_cost_usd": 1337850.162324,
+          "cost_per_daly_usd": 211.32000000000002
+        },
+        "surgical_risk": {
+          "dalys_averted": 10249.37004,
+          "total_cost_usd": 5053759.3793232,
+          "cost_per_daly_usd": 493.08000000000004
+        }
+      },
+      "total_dalys_averted": 99960.605472,
+      "total_cost_usd": 48181919.68244928,
+      "cost_per_daly_usd": 482.0090820272746,
+      "gdp_impact_percent": 0.0014425724455823137,
+      "health_spend_impact_percent": 0.013689873273547683,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Germany",
+      "population": 84500000,
+      "gdp_usd_billions": 4520,
+      "health_spend_usd_millions": 623863.5,
+      "income_level": "high",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 49312.81555200001,
+          "total_cost_usd": 32720039.37506304,
+          "cost_per_daly_usd": 663.5199999999999
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 18417.217104000003,
+          "total_cost_usd": 8930140.22938752,
+          "cost_per_daly_usd": 484.87999999999994
+        },
+        "radiology_triage": {
+          "dalys_averted": 27213.97536,
+          "total_cost_usd": 10070259.4422144,
+          "cost_per_daly_usd": 370.03999999999996
+        },
+        "medication_safety": {
+          "dalys_averted": 7208.931600000001,
+          "total_cost_usd": 1655747.4098879998,
+          "cost_per_daly_usd": 229.67999999999995
+        },
+        "surgical_risk": {
+          "dalys_averted": 11670.81552,
+          "total_cost_usd": 6254623.4534784,
+          "cost_per_daly_usd": 535.92
+        }
+      },
+      "total_dalys_averted": 113823.755136,
+      "total_cost_usd": 59630809.91003136,
+      "cost_per_daly_usd": 523.8872135151638,
+      "gdp_impact_percent": 0.001319265705974145,
+      "health_spend_impact_percent": 0.009558310417267778,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Japan",
+      "population": 123000000,
+      "gdp_usd_billions": 4230,
+      "health_spend_usd_millions": 576993.0,
+      "income_level": "high",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 74243.85091200001,
+          "total_cost_usd": 47640794.25321216,
+          "cost_per_daly_usd": 641.68
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 27728.392824000002,
+          "total_cost_usd": 13002397.963030081,
+          "cost_per_daly_usd": 468.92
+        },
+        "radiology_triage": {
+          "dalys_averted": 40972.52016,
+          "total_cost_usd": 14662426.064457601,
+          "cost_per_daly_usd": 357.86
+        },
+        "medication_safety": {
+          "dalys_averted": 10853.544600000001,
+          "total_cost_usd": 2410789.3265520004,
+          "cost_per_daly_usd": 222.12
+        },
+        "surgical_risk": {
+          "dalys_averted": 17571.219120000005,
+          "total_cost_usd": 9106811.445513602,
+          "cost_per_daly_usd": 518.28
+        }
+      },
+      "total_dalys_averted": 171369.52761599998,
+      "total_cost_usd": 86823219.05276544,
+      "cost_per_daly_usd": 506.6432770201507,
+      "gdp_impact_percent": 0.0020525583700417363,
+      "health_spend_impact_percent": 0.015047534208,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Australia",
+      "population": 26500000,
+      "gdp_usd_billions": 1720,
+      "health_spend_usd_millions": 149115.5,
+      "income_level": "high",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 16564.191335999996,
+          "total_cost_usd": 10241308.219222078,
+          "cost_per_daly_usd": 618.28
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 6186.349421999999,
+          "total_cost_usd": 2795116.39584804,
+          "cost_per_daly_usd": 451.82000000000005
+        },
+        "radiology_triage": {
+          "dalys_averted": 9141.18348,
+          "total_cost_usd": 3151971.4757388,
+          "cost_per_daly_usd": 344.81
+        },
+        "medication_safety": {
+          "dalys_averted": 2421.4825499999997,
+          "total_cost_usd": 518245.69535099994,
+          "cost_per_daly_usd": 214.02
+        },
+        "surgical_risk": {
+          "dalys_averted": 3920.23086,
+          "total_cost_usd": 1957684.8868668,
+          "cost_per_daly_usd": 499.38
+        }
+      },
+      "total_dalys_averted": 38233.437648,
+      "total_cost_usd": 18664326.67302672,
+      "cost_per_daly_usd": 488.16763077549354,
+      "gdp_impact_percent": 0.0010851352716875998,
+      "health_spend_impact_percent": 0.012516691204486936,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Brazil",
+      "population": 216000000,
+      "gdp_usd_billions": 2170,
+      "health_spend_usd_millions": 198936.0,
+      "income_level": "upper-middle",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 82182.30451200002,
+          "total_cost_usd": 32730582.05338522,
+          "cost_per_daly_usd": 398.268
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 30693.225024000003,
+          "total_cost_usd": 8933017.597435009,
+          "cost_per_daly_usd": 291.042
+        },
+        "radiology_triage": {
+          "dalys_averted": 45353.468160000004,
+          "total_cost_usd": 10073504.16648576,
+          "cost_per_daly_usd": 222.111
+        },
+        "medication_safety": {
+          "dalys_averted": 12014.0496,
+          "total_cost_usd": 1656280.9059552,
+          "cost_per_daly_usd": 137.862
+        },
+        "surgical_risk": {
+          "dalys_averted": 19450.005120000005,
+          "total_cost_usd": 6256638.7469913615,
+          "cost_per_daly_usd": 321.678
+        }
+      },
+      "total_dalys_averted": 189693.05241600005,
+      "total_cost_usd": 59650023.47025254,
+      "cost_per_daly_usd": 314.4554990840626,
+      "gdp_impact_percent": 0.0027488490078457395,
+      "health_spend_impact_percent": 0.029984529431702933,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "China",
+      "population": 1426000000,
+      "gdp_usd_billions": 17700,
+      "health_spend_usd_millions": 981088.0,
+      "income_level": "upper-middle",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 734285.5027200001,
+          "total_cost_usd": 243988386.84380162,
+          "cost_per_daly_usd": 332.28
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 274238.96544,
+          "total_cost_usd": 66590705.5881408,
+          "cost_per_daly_usd": 242.82
+        },
+        "radiology_triage": {
+          "dalys_averted": 405225.8496000001,
+          "total_cost_usd": 75092402.18937601,
+          "cost_per_daly_usd": 185.31
+        },
+        "medication_safety": {
+          "dalys_averted": 107343.576,
+          "total_cost_usd": 12346658.11152,
+          "cost_per_daly_usd": 115.02
+        },
+        "surgical_risk": {
+          "dalys_averted": 173782.62720000008,
+          "total_cost_usd": 46639781.48793602,
+          "cost_per_daly_usd": 268.38
+        }
+      },
+      "total_dalys_averted": 1694876.5209600003,
+      "total_cost_usd": 444657934.2207744,
+      "cost_per_daly_usd": 262.3541766741298,
+      "gdp_impact_percent": 0.0025121917187614375,
+      "health_spend_impact_percent": 0.04532294088,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Mexico",
+      "population": 128000000,
+      "gdp_usd_billions": 1420,
+      "health_spend_usd_millions": 72192.0,
+      "income_level": "upper-middle",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 42841.903104,
+          "total_cost_usd": 18024959.576752126,
+          "cost_per_daly_usd": 420.73199999999997
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 16000.478207999999,
+          "total_cost_usd": 4919475.028875264,
+          "cost_per_daly_usd": 307.458
+        },
+        "radiology_triage": {
+          "dalys_averted": 23642.91072,
+          "total_cost_usd": 5547548.92843008,
+          "cost_per_daly_usd": 234.639
+        },
+        "medication_safety": {
+          "dalys_averted": 6262.963199999999,
+          "total_cost_usd": 912125.4345215999,
+          "cost_per_daly_usd": 145.638
+        },
+        "surgical_risk": {
+          "dalys_averted": 10139.351040000001,
+          "total_cost_usd": 3445574.5491148806,
+          "cost_per_daly_usd": 339.822
+        }
+      },
+      "total_dalys_averted": 98887.606272,
+      "total_cost_usd": 32849683.51769395,
+      "cost_per_daly_usd": 332.1921194789334,
+      "gdp_impact_percent": 0.0023133579942037994,
+      "health_spend_impact_percent": 0.04550321852517447,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Turkey",
+      "population": 85000000,
+      "gdp_usd_billions": 1130,
+      "health_spend_usd_millions": 47855.0,
+      "income_level": "upper-middle",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 35379.756720000005,
+          "total_cost_usd": 13469710.21892496,
+          "cost_per_daly_usd": 380.71799999999996
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 13213.535940000002,
+          "total_cost_usd": 3676230.32861898,
+          "cost_per_daly_usd": 278.217
+        },
+        "radiology_triage": {
+          "dalys_averted": 19524.819600000006,
+          "total_cost_usd": 4145578.0343406005,
+          "cost_per_daly_usd": 212.32349999999997
+        },
+        "medication_safety": {
+          "dalys_averted": 5172.088500000001,
+          "total_cost_usd": 681614.0271495,
+          "cost_per_daly_usd": 131.78699999999998
+        },
+        "surgical_risk": {
+          "dalys_averted": 8373.292200000002,
+          "total_cost_usd": 2574812.4713766,
+          "cost_per_daly_usd": 307.503
+        }
+      },
+      "total_dalys_averted": 81663.49296,
+      "total_cost_usd": 24547945.08041064,
+      "cost_per_daly_usd": 300.5987644005699,
+      "gdp_impact_percent": 0.0021723845203903223,
+      "health_spend_impact_percent": 0.05129651045953535,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "South Africa",
+      "population": 60000000,
+      "gdp_usd_billions": 406,
+      "health_spend_usd_millions": 32820.0,
+      "income_level": "upper-middle",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 16820.939520000004,
+          "total_cost_usd": 7525822.908764161,
+          "cost_per_daly_usd": 447.40799999999996
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 6282.23904,
+          "total_cost_usd": 2053990.61860608,
+          "cost_per_daly_usd": 326.952
+        },
+        "radiology_triage": {
+          "dalys_averted": 9282.8736,
+          "total_cost_usd": 2316225.4891776,
+          "cost_per_daly_usd": 249.516
+        },
+        "medication_safety": {
+          "dalys_averted": 2459.016,
+          "total_cost_usd": 380832.72595199995,
+          "cost_per_daly_usd": 154.87199999999999
+        },
+        "surgical_risk": {
+          "dalys_averted": 3980.9952000000008,
+          "total_cost_usd": 1438604.2734336003,
+          "cost_per_daly_usd": 361.368
+        }
+      },
+      "total_dalys_averted": 38826.06336000001,
+      "total_cost_usd": 13715476.01593344,
+      "cost_per_daly_usd": 353.25435619784236,
+      "gdp_impact_percent": 0.0033781960630377933,
+      "health_spend_impact_percent": 0.04178999395470274,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "India",
+      "population": 1428000000,
+      "gdp_usd_billions": 3940,
+      "health_spend_usd_millions": 91392.0,
+      "income_level": "lower-middle",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 347232.25152,
+          "total_cost_usd": 79049505.45203713,
+          "cost_per_daly_usd": 227.65600000000003
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 129683.36304,
+          "total_cost_usd": 21574643.008786555,
+          "cost_per_daly_usd": 166.36399999999998
+        },
+        "radiology_triage": {
+          "dalys_averted": 191625.03359999997,
+          "total_cost_usd": 24329097.515923195,
+          "cost_per_daly_usd": 126.96199999999999
+        },
+        "medication_safety": {
+          "dalys_averted": 50761.11599999999,
+          "total_cost_usd": 4000178.985263999,
+          "cost_per_daly_usd": 78.804
+        },
+        "surgical_risk": {
+          "dalys_averted": 82179.11520000001,
+          "total_cost_usd": 15110766.986515203,
+          "cost_per_daly_usd": 183.876
+        }
+      },
+      "total_dalys_averted": 801480.87936,
+      "total_cost_usd": 144064191.94852608,
+      "cost_per_daly_usd": 179.74750946468552,
+      "gdp_impact_percent": 0.003656451572297616,
+      "health_spend_impact_percent": 0.157633263249,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Nigeria",
+      "population": 223000000,
+      "gdp_usd_billions": 476,
+      "health_spend_usd_millions": 4906.0,
+      "income_level": "lower-middle",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 31577.881104000007,
+          "total_cost_usd": 7958358.645049617,
+          "cost_per_daly_usd": 252.02320000000006
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 11793.621708,
+          "total_cost_usd": 2172040.7448597266,
+          "cost_per_daly_usd": 184.1708
+        },
+        "radiology_triage": {
+          "dalys_averted": 17426.70072,
+          "total_cost_usd": 2449347.183577008,
+          "cost_per_daly_usd": 140.5514
+        },
+        "medication_safety": {
+          "dalys_averted": 4616.3007,
+          "total_cost_usd": 402720.53350716,
+          "cost_per_daly_usd": 87.23880000000001
+        },
+        "surgical_risk": {
+          "dalys_averted": 7473.506040000002,
+          "total_cost_usd": 1521285.9636854888,
+          "cost_per_daly_usd": 203.55720000000005
+        }
+      },
+      "total_dalys_averted": 72888.01027200001,
+      "total_cost_usd": 14503753.070679002,
+      "cost_per_daly_usd": 198.98681575412178,
+      "gdp_impact_percent": 0.003047006947621639,
+      "health_spend_impact_percent": 0.29563296108192016,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Ethiopia",
+      "population": 123000000,
+      "gdp_usd_billions": 156,
+      "health_spend_usd_millions": 2952.0,
+      "income_level": "low",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 13370.930496,
+          "total_cost_usd": 1895634.2550233093,
+          "cost_per_daly_usd": 141.77280000000002
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 4993.7389920000005,
+          "total_cost_usd": 517367.33953597455,
+          "cost_per_daly_usd": 103.60320000000002
+        },
+        "radiology_triage": {
+          "dalys_averted": 7378.937279999999,
+          "total_cost_usd": 583420.1034055679,
+          "cost_per_daly_usd": 79.0656
+        },
+        "medication_safety": {
+          "dalys_averted": 1954.6667999999997,
+          "total_cost_usd": 95925.66414335999,
+          "cost_per_daly_usd": 49.0752
+        },
+        "surgical_risk": {
+          "dalys_averted": 3164.4849600000002,
+          "total_cost_usd": 362361.37538764806,
+          "cost_per_daly_usd": 114.50880000000001
+        }
+      },
+      "total_dalys_averted": 30862.758528,
+      "total_cost_usd": 3454708.73749586,
+      "cost_per_daly_usd": 111.93778204762877,
+      "gdp_impact_percent": 0.0022145568830101666,
+      "health_spend_impact_percent": 0.11702942877696004,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Bangladesh",
+      "population": 171000000,
+      "gdp_usd_billions": 460,
+      "health_spend_usd_millions": 7182.0,
+      "income_level": "lower-middle",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 29350.823040000003,
+          "total_cost_usd": 7185551.093360642,
+          "cost_per_daly_usd": 244.81600000000003
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 10961.866080000002,
+          "total_cost_usd": 1961121.6891763203,
+          "cost_per_daly_usd": 178.904
+        },
+        "radiology_triage": {
+          "dalys_averted": 16197.6672,
+          "total_cost_usd": 2211499.8981504003,
+          "cost_per_daly_usd": 136.532
+        },
+        "medication_safety": {
+          "dalys_averted": 4290.731999999999,
+          "total_cost_usd": 363613.792608,
+          "cost_per_daly_usd": 84.74400000000001
+        },
+        "surgical_risk": {
+          "dalys_averted": 6946.4304,
+          "total_cost_usd": 1373559.3615744002,
+          "cost_per_daly_usd": 197.73600000000002
+        }
+      },
+      "total_dalys_averted": 67747.51872000001,
+      "total_cost_usd": 13095345.834869765,
+      "cost_per_daly_usd": 193.2963167107674,
+      "gdp_impact_percent": 0.00284681431192821,
+      "health_spend_impact_percent": 0.18233564236800007,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    },
+    {
+      "country_name": "Tanzania",
+      "population": 65000000,
+      "gdp_usd_billions": 79,
+      "health_spend_usd_millions": 2535.0,
+      "income_level": "low",
+      "use_cases": {
+        "icu_mortality": {
+          "dalys_averted": 7995.66768,
+          "total_cost_usd": 1118600.304966144,
+          "cost_per_daly_usd": 139.9008
+        },
+        "sepsis_early_warning": {
+          "dalys_averted": 2986.2003600000003,
+          "total_cost_usd": 305294.791044672,
+          "cost_per_daly_usd": 102.23519999999999
+        },
+        "radiology_triage": {
+          "dalys_averted": 4412.522400000001,
+          "total_cost_usd": 344272.05768384004,
+          "cost_per_daly_usd": 78.02159999999999
+        },
+        "medication_safety": {
+          "dalys_averted": 1168.869,
+          "total_cost_usd": 56605.05283679999,
+          "cost_per_daly_usd": 48.42719999999999
+        },
+        "surgical_risk": {
+          "dalys_averted": 1892.3268000000007,
+          "total_cost_usd": 213826.87295424007,
+          "cost_per_daly_usd": 112.9968
+        }
+      },
+      "total_dalys_averted": 18455.586239999997,
+      "total_cost_usd": 2038599.0794856963,
+      "cost_per_daly_usd": 110.45973034805621,
+      "gdp_impact_percent": 0.0025805051639059447,
+      "health_spend_impact_percent": 0.08041810964440617,
+      "scenario": "balanced",
+      "budget_percent": 1.0
+    }
+  ],
+  "summary": {
+    "global_dalys_averted": 4020536.2562400005,
+    "global_cost_usd": 1204644240.8095496,
+    "global_cost_per_daly": 299.6227776680047,
+    "countries_included": 15,
+    "total_population": 4567500000,
+    "dalys_per_1000_population": 0.8802487698390805
+  }
+}

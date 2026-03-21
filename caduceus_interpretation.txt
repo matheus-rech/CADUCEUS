@@ -1,0 +1,143 @@
+========================================================================
+CADUCEUS RESULTS INTERPRETATION
+========================================================================
+
+EXECUTIVE SUMMARY
+----------------------------------------
+Under the balanced scenario with 1.0% budget allocation, clinical AI deployment across 15 countries could avert approximately 4.02 million disability-adjusted life years (DALYs) annually at a total cost of $1.2 billion ($300 per DALY averted). The largest absolute health gains are projected in China, India, USA, driven by population size and disease burden. The most cost-effective deployments are in Tanzania, Ethiopia, India, where lower implementation costs and high disease burden yield the greatest value per dollar invested. These results support clinical AI as a cost-effective health intervention across all income levels, though real-world impact will depend heavily on local infrastructure, clinician adoption, and sustained investment in digital health capacity.
+
+========================================================================
+GLOBAL FINDINGS
+----------------------------------------
+Headline: Clinical AI could avert 4.02 million DALYs globally at $1.2 billion total cost
+
+1. Across 15 countries representing 4.6 billion people, deploying clinical AI at 1.0% of health expenditure could avert 4.02 million DALYs annually -- equivalent to 0.9 DALYs per 1,000 population.
+
+2. The global average cost per DALY averted is $300, which is well below the WHO-CHOICE threshold of 1x GDP per capita for most countries, making clinical AI deployment very cost-effective at this budget level.
+
+3. Clinical AI deployment is 2.7x more cost-effective (per DALY) in lower-income countries ($179/DALY) compared to high-income countries ($489/DALY), suggesting strong value for global health equity.
+
+Equity Note: Lower-income countries account for 25% of total DALYs averted despite receiving proportionally less absolute funding, reflecting both higher disease burden and lower implementation costs. This does not account for infrastructure barriers that may reduce real-world effectiveness.
+
+========================================================================
+COUNTRY RANKINGS
+----------------------------------------
+By total health impact (DALYs averted):
+  1. China
+  2. India
+  3. USA
+  4. Brazil
+  5. Japan
+  6. Germany
+  7. UK
+  8. Mexico
+  9. Turkey
+  10. Nigeria
+
+By cost-effectiveness (lowest cost per DALY):
+  1. Tanzania
+  2. Ethiopia
+  3. India
+  4. Bangladesh
+  5. Nigeria
+  6. China
+  7. Turkey
+  8. Brazil
+  9. Mexico
+  10. South Africa
+
+========================================================================
+COUNTRY-LEVEL INSIGHTS
+----------------------------------------
+
+  USA: 501.8 thousand DALYs averted at $476/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (217.4 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, USA achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: While infrastructure supports AI deployment, integration with existing clinical workflows and clinician trust remain key implementation challenges.
+
+  UK: 100.0 thousand DALYs averted at $482/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (43.3 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, UK achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: While infrastructure supports AI deployment, integration with existing clinical workflows and clinician trust remain key implementation challenges.
+
+  Germany: 113.8 thousand DALYs averted at $524/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (49.3 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Germany achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: While infrastructure supports AI deployment, integration with existing clinical workflows and clinician trust remain key implementation challenges.
+
+  Japan: 171.4 thousand DALYs averted at $507/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (74.2 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Japan achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: While infrastructure supports AI deployment, integration with existing clinical workflows and clinician trust remain key implementation challenges.
+
+  Australia: 38.2 thousand DALYs averted at $488/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (16.6 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Australia achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: While infrastructure supports AI deployment, integration with existing clinical workflows and clinician trust remain key implementation challenges.
+
+  Brazil: 189.7 thousand DALYs averted at $314/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (82.2 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Brazil achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Variable infrastructure across regions within Brazil means national averages may mask significant sub-national disparities in AI readiness.
+
+  China: 1.69 million DALYs averted at $262/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (734.3 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, China achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Variable infrastructure across regions within China means national averages may mask significant sub-national disparities in AI readiness.
+
+  Mexico: 98.9 thousand DALYs averted at $332/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (42.8 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Mexico achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Variable infrastructure across regions within Mexico means national averages may mask significant sub-national disparities in AI readiness.
+
+  Turkey: 81.7 thousand DALYs averted at $301/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (35.4 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Turkey achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Variable infrastructure across regions within Turkey means national averages may mask significant sub-national disparities in AI readiness.
+
+  South Africa: 38.8 thousand DALYs averted at $353/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (16.8 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, South Africa achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Variable infrastructure across regions within South Africa means national averages may mask significant sub-national disparities in AI readiness.
+
+  India: 801.5 thousand DALYs averted at $180/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (347.2 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, India achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Infrastructure constraints (low EHR penetration and digital health capacity) may significantly reduce real-world effectiveness below modeled estimates. Capacity building should accompany AI deployment.
+
+  Nigeria: 72.9 thousand DALYs averted at $199/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (31.6 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Nigeria achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Infrastructure constraints (low EHR penetration and digital health capacity) may significantly reduce real-world effectiveness below modeled estimates. Capacity building should accompany AI deployment.
+
+  Ethiopia: 30.9 thousand DALYs averted at $112/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (13.4 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Ethiopia achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Infrastructure constraints (low EHR penetration and digital health capacity) may significantly reduce real-world effectiveness below modeled estimates. Capacity building should accompany AI deployment.
+
+  Bangladesh: 67.7 thousand DALYs averted at $193/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (29.4 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Bangladesh achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Infrastructure constraints (low EHR penetration and digital health capacity) may significantly reduce real-world effectiveness below modeled estimates. Capacity building should accompany AI deployment.
+
+  Tanzania: 18.5 thousand DALYs averted at $110/DALY -- highly cost-effective
+  Top use case: ICU Mortality Prediction (8.0 thousand DALYs)
+  Recommendation: Strong case for investment. At 1.0% of health expenditure, Tanzania achieves highly cost-effective results. Prioritize scaling ICU Mortality Prediction first, which accounts for the largest DALY impact.
+  Risk: Infrastructure constraints (low EHR penetration and digital health capacity) may significantly reduce real-world effectiveness below modeled estimates. Capacity building should accompany AI deployment.
+
+========================================================================
+BUDGET CONTEXT
+----------------------------------------
+This analysis models 1.0% of each country's total health expenditure allocated to clinical AI deployment. Globally, this represents $1.2 billion in total investment. For context, 1.0% is a conservative allocation -- most countries spend 2-5% of health budgets on health information technology. The model assumes costs are spread across initial deployment, training, and ongoing maintenance.
+
+========================================================================
+LIMITATIONS & CAVEATS
+----------------------------------------
+  1. AI performance metrics are drawn from meta-analyses conducted predominantly in high-income settings. Performance may degrade in low-resource environments due to differences in data quality, clinical workflows, and patient populations.
+  2. DALY burden estimates from GBD 2021 are national averages and do not capture sub-national variation. Rural-urban disparities in disease burden and AI infrastructure are not modeled.
+  3. The model assumes linear scaling of AI impact with coverage, which may not hold at high deployment levels due to diminishing returns, alert fatigue, or workflow disruption.
+  4. Implementation costs are PPP-adjusted estimates and do not account for country-specific procurement, regulatory, or training costs that can vary significantly.
+  5. The model does not incorporate equity weights. A DALY averted is valued equally regardless of whether it benefits a wealthy or disadvantaged population -- this is a known limitation for equity-focused policy.
+  6. No dynamic feedback loops are modeled (e.g., AI deployment improving data quality, which in turn improves AI performance over time).
+
+========================================================================
